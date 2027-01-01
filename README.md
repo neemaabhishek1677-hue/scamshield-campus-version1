@@ -1,7 +1,5 @@
 # ScamShield Campus v2.0
 
-**Aether '27 / Cosmo Hacks 2026 edition** · Verify before you click, pay, or pick up.
-
 ScamShield Campus helps students inspect suspicious Indian campus opportunities before acting on them. Fake internship selection letters, phishing domains, WhatsApp task jobs, UPI refund tricks, and voice-cloning pressure can all exploit urgency and trust. The app turns submitted links, files, chats, payment requests, and audio into one explainable 0–100 risk score with evidence and practical next steps.
 
 This is a local-first safety aid, not a malware sandbox, identity verifier, or guarantee that something is safe or fraudulent. Its findings are heuristic signals; verify important claims through independently obtained official channels.
