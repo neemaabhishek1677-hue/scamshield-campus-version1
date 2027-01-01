@@ -1,0 +1,5 @@
+# Static heuristics can be tested without contacting the destinations.
+https://internshala.com
+http://internshalaa-careers.xyz/apply
+https://bit.ly/example-offer
+http://localhost:8000/admin

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "ScamShield Campus",
+  "version": "2.0.0",
+  "description": "Check the active page URL with ScamShield Campus before you trust it.",
+  "permissions": [
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "action": {
+    "default_title": "Scan with ScamShield Campus",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

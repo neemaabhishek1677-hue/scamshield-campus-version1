@@ -1,0 +1,1 @@
+"""ScamShield Campus backend application."""

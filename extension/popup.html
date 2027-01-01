@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>ScamShield Campus</title>
+    <style>
+      :root { color-scheme: dark; font-family: "Segoe UI", Arial, sans-serif; background: #0B1120; color: #e5e7eb; }
+      * { box-sizing: border-box; }
+      body { width: 360px; min-height: 390px; margin: 0; padding: 17px; background: #0B1120; }
+      .header { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #263346; }
+      .logo { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #23664f; background: #10251e; color: #10b981; }
+      .brand { display: flex; flex: 1; flex-direction: column; gap: 3px; }
+      .brand strong { font-size: 13px; letter-spacing: .01em; }
+      .brand span { color: #7d8ca0; font: 8px Consolas, monospace; letter-spacing: .07em; }
+      .status { display: inline-flex; align-items: center; gap: 6px; color: #78c9a5; font: 8px Consolas, monospace; }
+      .status i { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+      .page-block { margin-top: 15px; padding: 11px; border: 1px solid #29374a; background: #111827; }
+      .eyebrow { color: #7f8fa4; font: 8px Consolas, monospace; letter-spacing: .08em; }
+      .page-url { display: -webkit-box; max-height: 34px; overflow: hidden; margin-top: 6px; color: #cbd5e1; font: 9px/1.5 Consolas, monospace; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+      .button { width: 100%; min-height: 38px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; border: 1px solid #10b981; background: #10b981; color: #071a14; cursor: pointer; font-size: 10px; font-weight: 700; }
+      .button:hover:not(:disabled) { border-color: #34d399; background: #34d399; }
+      .button:disabled { opacity: .58; cursor: wait; }
+      .error { margin-top: 10px; padding: 9px 10px; border: 1px solid #793448; background: #2a1825; color: #fda4af; font-size: 9px; line-height: 1.5; }
+      .error[hidden], .result[hidden] { display: none; }
+      .result { margin-top: 14px; }
+      .score-row { display: grid; grid-template-columns: 102px 1fr; align-items: center; gap: 12px; padding: 11px; border: 1px solid #29374a; background: #111827; }
+      .gauge { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
+      .gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+      .track, .progress { fill: none; stroke-width: 8; }
+      .track { stroke: #2c394b; }
+      .progress { stroke: #f59e0b; stroke-linecap: round; transition: stroke-dashoffset .6s ease, stroke .2s ease; }
+      .score-number { position: relative; display: grid; justify-items: center; gap: 1px; }
+      .score-number strong { color: #f3f6fa; font-size: 26px; line-height: 1; }
+      .score-number span { color: #8493a7; font: 7px Consolas, monospace; }
+      .verdict-col { min-width: 0; }
+      .verdict { display: inline-flex; align-items: center; gap: 6px; padding: 5px 7px; border: 1px solid #725627; color: #fbbf24; font: 8px Consolas, monospace; }
+      .verdict i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+      .verdict.safe { border-color: #236449; color: #34d399; }
+      .verdict.suspicious { border-color: #725627; color: #fbbf24; }
+      .verdict.high-risk { border-color: #773347; color: #fb7185; }
+      .summary { margin: 8px 0 0; color: #9eacbd; font-size: 9px; line-height: 1.5; }
+      .flags-heading { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 7px; color: #d7dfe9; font-size: 9px; font-weight: 700; }
+      .flags-heading span { color: #718198; font: 8px Consolas, monospace; }
+      .flags { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+      .flag { padding: 8px 9px; border-left: 2px solid #f43f5e; background: #151d2b; }
+      .flag-title { display: flex; justify-content: space-between; gap: 8px; color: #e2e8f0; font-size: 9px; font-weight: 600; }
+      .flag-severity { color: #fb7185; font: 7px Consolas, monospace; }
+      .flag-evidence { margin-top: 4px; color: #a6b3c2; font-size: 8px; line-height: 1.4; overflow-wrap: anywhere; }
+      .no-flags { padding: 10px; border: 1px solid #28513f; color: #a4cbb7; font-size: 9px; }
+      .dashboard { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 13px; padding: 9px; border: 1px solid #344359; color: #a9bacd; font-size: 9px; text-decoration: none; }
+      .dashboard:hover { border-color: #10b981; color: #6ee7b7; }
+      .fine-print { margin: 10px 0 0; color: #66768b; font-size: 8px; line-height: 1.45; text-align: center; }
+      .spinner { width: 13px; height: 13px; border: 2px solid rgba(7, 26, 20, .25); border-top-color: #071a14; border-radius: 50%; animation: spin .7s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div class="brand"><strong>ScamShield Campus</strong><span>AETHER '27 · LINK CHECK</span></div>
+      <span class="status"><i></i> LOCAL</span>
+    </header>
+
+    <section class="page-block" aria-labelledby="page-label">
+      <div class="eyebrow" id="page-label">ACTIVE TAB URL</div>
+      <div class="page-url" id="page-url">Reading active tab…</div>
+    </section>
+
+    <button class="button" id="scan-button" type="button">
+      <svg id="scan-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="button-label">Scan This Page</span>
+    </button>
+    <div class="error" id="error-banner" role="alert" hidden></div>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <div class="score-row">
+        <div class="gauge" role="img" id="gauge-label" aria-label="Risk score unavailable">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="48"/><circle class="progress" id="gauge-progress" cx="60" cy="60" r="48" stroke-dasharray="301.59" stroke-dashoffset="301.59"/></svg>
+          <div class="score-number"><strong id="risk-score">—</strong><span>RISK / 100</span></div>
+        </div>
+        <div class="verdict-col"><span class="verdict suspicious" id="verdict"><i></i><span id="verdict-text">SUSPICIOUS</span></span><p class="summary" id="summary"></p></div>
+      </div>
+      <div class="flags-heading">Top red flags <span id="flag-count">0 FLAGS</span></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <a class="dashboard" href="http://localhost:5173" target="_blank" rel="noreferrer">
+      <span>Open full dashboard</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+    </a>
+    <p class="fine-print">Automated screening is a signal, not proof of safety or fraud.</p>
+    <script src="popup.js" defer></script>
+  </body>
+</html>
